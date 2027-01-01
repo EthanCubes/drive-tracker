@@ -1,4 +1,5 @@
 .env
 build/
 dist/
-DriveTracker.spec
+*.spec
+.venv/
