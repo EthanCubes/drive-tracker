@@ -2,13 +2,17 @@ import tkinter as tk
 import csv
 
 from pathlib import Path
-
+from routing import calculate_distance
+from datetime import date
 
 # Fetch location data from file
 desktop_path = Path.home() / "Desktop"
+
+output_path = desktop_path / "output.csv"
+
 csv_path = desktop_path / "locations.csv"
 locations = []
-location_addresses = []
+location_addresses = {}
 with open(csv_path, "r", newline="", encoding="utf-8") as file:
     reader = csv.reader(file)
 
@@ -16,10 +20,20 @@ with open(csv_path, "r", newline="", encoding="utf-8") as file:
 
     for row in reader:
         locations.append(row[0])
-        location_addresses.append(row[1])
+        location_addresses.update({row[0]:row[1]})
 
 def calculate():
     lbl3.configure(text = "button pressed")
+    location1 = location_addresses.get(opt.get())
+    location2 = location_addresses.get(opt2.get())
+    distance = calculate_distance(location1, location2)
+    lbl3.configure(text = distance)
+
+    # Save to output file
+    today = date.today()
+    formatted_date = today.strftime("%Y-%m-%d")
+    with open(output_path, "a", encoding="utf-8") as file:
+        file.write(formatted_date + "," + opt.get() +  "," + opt2.get() + "," + str(distance)  + "\n")
 
 # Launch the tkinter window
 root = tk.Tk()
