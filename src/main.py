@@ -23,7 +23,7 @@ with open(csv_path, "r", newline="", encoding="utf-8") as file:
         location_addresses.update({row[0]:row[1]})
 
 def calculate():
-    lbl3.configure(text = "button pressed")
+    lbl3.configure(text = "API Key not found. put it in .env file in same directory")
     location1 = location_addresses.get(opt.get())
     location2 = location_addresses.get(opt2.get())
     distance = calculate_distance(location1, location2)
